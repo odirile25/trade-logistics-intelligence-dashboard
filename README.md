@@ -4,7 +4,7 @@
 
 The Trade Logistics Intelligence Dashboard is a data analysis project that explores a logistics shipment dataset to identify operational trends, customer patterns, and delivery performance.
 
-Using Python, Pandas, and Matplotlib, the project demonstrates the complete data analysis workflow—from data exploration and cleaning to visualization and business insight generation.
+Using Python, Pandas, PostgreSQL, SQLAlchemy, and Matplotlib, the project demonstrates an end-to-end data analytics workflow—from data extraction and transformation to database loading, exploratory analysis, visualization, and business insight generation.
 
 The goal of the project is to show how data can be transformed into meaningful insights that support logistics and supply chain decision-making.
 
@@ -50,6 +50,10 @@ The original dataset contained Turkish category labels, which were translated in
 - SQLAlchemy
 - Jupyter Notebook
 - Git & GitHub
+- PostgreSQL
+- psycopg2
+- python-dotenv
+
 
 ---
 
@@ -59,24 +63,49 @@ The original dataset contained Turkish category labels, which were translated in
 trade-logistics-intelligence-dashboard/
 
 │
+trade-logistics-intelligence-dashboard/
+
+│
 ├── data/
-│   ├── raw/
-│   ├── cleaned/
-│   └── processed/
+│   └── raw/
+│       └── logistics_classification_dataset.csv
 │
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb
 │   └── trade_logistics_analysis.ipynb
 │
-├── sql/
+├── scripts/
+│   ├── database_connection.py
+│   ├── extract.py
+│   ├── transform.py
+│   ├── load.py
+│   ├── test_extract.py
+│   ├── test_transform.py
+│   └── data_quality_check.py
 │
-├── reports/
+├── sql/
 │
 ├── images/
 │
 ├── README.md
 └── requirements.txt
 ```
+
+## ETL Workflow
+
+The project includes a simple ETL (Extract, Transform, Load) pipeline built with Python.
+
+### Extract
+- Reads the raw logistics dataset from the `data/raw` directory.
+
+### Transform
+- Removes duplicate records.
+- Translates shipment types from Turkish to English.
+- Translates customer segments from Turkish to English.
+- Converts delivery status from numeric values (`1` and `0`) to `On Time` and `Late`.
+
+### Load
+- Loads the transformed dataset into a PostgreSQL database using SQLAlchemy.
 ## Exploratory Data Analysis
 The project investigates several business questions, including:
 
@@ -129,15 +158,19 @@ jupyter notebook
 6. Open:
 notebooks/02_trade_logistics_analysis.ipynb
 
+Run the ETL pipeline
+
+python scripts/load.py
+
 ## Future Improvements
 
 Possible enhancements for future versions include:
 
-- Building an interactive Power BI dashboard.
-- Creating interactive Plotly visualizations.
-- Performing predictive analysis on delivery performance.
-- Connecting the project to a SQL database.
-- Developing a Streamlit dashboard for web-based interaction
+- Perform SQL-based analytical queries.
+- Build an interactive Power BI dashboard.
+- Develop a Streamlit dashboard.
+- Containerize the application with Docker.
+- Automate the ETL pipeline with scheduled execution.
 ## Author
 
 **Odirile Lekalakala**
