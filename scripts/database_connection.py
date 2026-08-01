@@ -1,4 +1,5 @@
 from sqlalchemy import create_engine, text
+from sqlalchemy.engine import URL
 from dotenv import load_dotenv
 from pathlib import Path
 
@@ -15,11 +16,14 @@ DATABASE_URL = (
 )
 engine = create_engine(DATABASE_URL)
 
-try:
-    with engine.connect() as connection:
-        version = connection.execute(text("SELECT version();")).scalar()
-        print("Connected successfully")
-        print(version)
+#This will only run when the file is executed directly
+if __name__ == "__main__":
 
-except Exception as e:
-    print(f"Connection failed{e}")
+    try:
+        with engine.connect() as connection:
+            version = connection.execute(text("SELECT version();")).scalar()
+            print("Connected successfully")
+            print(version)
+
+    except Exception as e:
+        print(f"Connection failed{e}")
