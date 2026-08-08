@@ -1,0 +1,1 @@
+CREATE DATABASE trade_logistics_db
